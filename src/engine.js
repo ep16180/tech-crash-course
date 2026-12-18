@@ -1,4 +1,4 @@
-/* engine.js — CS Crash Course engine (14-day course).
+/* engine.js — Tech Crash Course engine (14-day course).
    IIFE. Communicates ONLY via window.* globals:
      reads  window.DAYS (content files) and window.TermSim (terminal.js)
      exposes window.CSCC (progress API + validation + debug, for the test harness)
@@ -1060,7 +1060,7 @@ document.addEventListener("keydown", function(e){
 
 var bootProblems = validateAll();
 if(bootProblems.length){
-  bootProblems.forEach(function(p){ console.error("CS Crash Course content problem: "+p); });
+  bootProblems.forEach(function(p){ console.error("Tech Crash Course content problem: "+p); });
 }
 
 renderHome();

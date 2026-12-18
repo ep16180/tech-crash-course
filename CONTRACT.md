@@ -1,4 +1,4 @@
-# CONTRACT.md — CS Crash Course build contract (AUTHORITATIVE)
+# CONTRACT.md — Tech Crash Course build contract (AUTHORITATIVE)
 
 ## OVERALL TASK
 A 2-week (14-day) crash-course website for complete beginner adults entering CS/tech, covering:

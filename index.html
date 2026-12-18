@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CS Crash Course — 14 Days from Zero</title>
+<title>Tech Crash Course — 14 Days from Zero</title>
 <style>
   :root{
     --bg:#f6f7fb; --card:#ffffff; --text:#1b2333; --muted:#5c6675;
@@ -242,7 +242,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1 id="pagetitle">CS Crash Course</h1>
+    <h1 id="pagetitle">Tech Crash Course</h1>
     <button id="homebtn" class="small" hidden>&#8592; Home</button>
     <button id="kbdbtn" class="small" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">&#9000; Keys</button>
     <button id="themebtn" class="small" aria-label="Toggle dark mode">&#9790; Dark</button>
@@ -2514,7 +2514,7 @@
 
 </script>
 <script>
-/* terminal.js — fake terminal for the CS Crash Course.
+/* terminal.js — fake terminal for the Tech Crash Course.
    PURE MODULE: IIFE, no top-level const/let outside the IIFE.
    Exposes exactly one global: window.TermSim = { mount(containerEl, day, hooks), reset() }
    hooks = { onExerciseDone(exerciseId), onAllDone() }
@@ -3149,7 +3149,7 @@ window.TermSim = { mount: mount, reset: reset };
 })();
 </script>
 <script>
-/* engine.js — CS Crash Course engine (14-day course).
+/* engine.js — Tech Crash Course engine (14-day course).
    IIFE. Communicates ONLY via window.* globals:
      reads  window.DAYS (content files) and window.TermSim (terminal.js)
      exposes window.CSCC (progress API + validation + debug, for the test harness)
@@ -4211,7 +4211,7 @@ document.addEventListener("keydown", function(e){
 
 var bootProblems = validateAll();
 if(bootProblems.length){
-  bootProblems.forEach(function(p){ console.error("CS Crash Course content problem: "+p); });
+  bootProblems.forEach(function(p){ console.error("Tech Crash Course content problem: "+p); });
 }
 
 renderHome();

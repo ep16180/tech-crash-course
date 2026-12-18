@@ -1,4 +1,4 @@
-# CS Crash Course — 14 Days from Zero
+# Tech Crash Course — 14 Days from Zero
 
 A self-contained, offline, single-file website that teaches complete beginners (adults new to
 CS/tech) how computers work, how software and the web are built, how to talk to a computer

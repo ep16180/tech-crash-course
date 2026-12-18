@@ -1,4 +1,4 @@
-/* terminal.js — fake terminal for the CS Crash Course.
+/* terminal.js — fake terminal for the Tech Crash Course.
    PURE MODULE: IIFE, no top-level const/let outside the IIFE.
    Exposes exactly one global: window.TermSim = { mount(containerEl, day, hooks), reset() }
    hooks = { onExerciseDone(exerciseId), onAllDone() }
