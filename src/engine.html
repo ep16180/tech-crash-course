@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS Crash Course — 14 Days from Zero</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --text:#1b2333; --muted:#5c6675;
+    --accent:#2456d6; --accent-soft:#e3ebfb; --good:#157f3d; --good-soft:#e0f4e8;
+    --bad:#c02631; --bad-soft:#fbe4e6; --border:#d8dee8; --badge:#8a5a00; --badge-soft:#fdf0d2;
+    --shadow:0 1px 3px rgba(16,24,40,.08),0 4px 14px rgba(16,24,40,.06);
+  }
+  [data-theme="dark"]{
+    --bg:#0e1320; --card:#181f30; --text:#e9edf6; --muted:#9aa5b8;
+    --accent:#7aa2ff; --accent-soft:#22304f; --good:#5ad18a; --good-soft:#16301f;
+    --bad:#ff8d95; --bad-soft:#3a1c22; --border:#2b3550; --badge:#e5b45a; --badge-soft:#3a2f16;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px; line-height:1.55;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:12px 16px 80px}
+  header.top{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    padding:14px 0 10px;
+  }
+  header.top h1{font-size:1.15rem; margin:0; flex:1 1 auto}
+  button{
+    font:inherit; color:inherit; background:var(--card); border:1px solid var(--border);
+    border-radius:10px; padding:10px 14px; cursor:pointer; min-height:44px;
+  }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible{
+    outline:3px solid var(--accent); outline-offset:2px;
+  }
+  button.primary{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600}
+  [data-theme="dark"] button.primary{color:#0e1320}
+  button.good{background:var(--good); border-color:var(--good); color:#fff; font-weight:600}
+  button.bad{background:var(--bad); border-color:var(--bad); color:#fff; font-weight:600}
+  button.small{padding:6px 10px; min-height:36px; font-size:.9rem}
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:18px; margin:12px 0; box-shadow:var(--shadow);
+  }
+  .muted{color:var(--muted)}
+  .muted.small, small{font-size:.85rem}
+  h2{font-size:1.25rem; margin:.2em 0 .5em}
+  h3{font-size:1.05rem; margin:.8em 0 .4em}
+  .modegrid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media (max-width:620px){ .modegrid{grid-template-columns:1fr} }
+  .modebtn{
+    text-align:left; padding:16px; border-radius:14px; min-height:96px;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .modebtn b{font-size:1.05rem}
+  .modebtn span{font-size:.88rem; color:var(--muted)}
+  .badge{
+    display:inline-block; font-size:.72rem; font-weight:600; padding:2px 8px;
+    border-radius:999px; background:var(--badge-soft); color:var(--badge);
+    border:1px solid var(--badge); vertical-align:middle; margin-left:6px; white-space:nowrap;
+  }
+  .tag{
+    display:inline-block; font-size:.72rem; padding:2px 8px; border-radius:999px;
+    background:var(--accent-soft); color:var(--accent); font-weight:600; margin-right:6px;
+  }
+  .progressbar{height:8px; background:var(--border); border-radius:99px; overflow:hidden; margin:10px 0}
+  .progressbar>div{height:100%; background:var(--accent); transition:width .25s}
+  .flashcard{
+    text-align:center; padding:28px 18px; min-height:180px;
+    display:flex; flex-direction:column; justify-content:center; gap:14px;
+  }
+  .flashcard .term{font-size:1.5rem; font-weight:700}
+  .flashcard .def{font-size:1.05rem; border-top:1px dashed var(--border); padding-top:14px}
+  .choice{
+    display:block; width:100%; text-align:left; margin:8px 0; padding:14px;
+    border-radius:12px; min-height:52px;
+  }
+  .choice.correct{background:var(--good-soft); border-color:var(--good); font-weight:600}
+  .choice.incorrect{background:var(--bad-soft); border-color:var(--bad)}
+  .choice:disabled{cursor:default; opacity:.95}
+  .feedback{border-radius:12px; padding:14px; margin-top:12px; border:1px solid}
+  .feedback.ok{background:var(--good-soft); border-color:var(--good)}
+  .feedback.no{background:var(--bad-soft); border-color:var(--bad)}
+  .panelbox{border-left:4px solid var(--accent); padding:10px 14px; margin:10px 0; background:var(--accent-soft); border-radius:0 10px 10px 0}
+  .weakitem{display:flex; justify-content:space-between; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px dashed var(--border)}
+  details{margin:10px 0}
+  details summary{cursor:pointer; font-weight:600; padding:8px 0}
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(10,14,25,.55); display:flex;
+    align-items:center; justify-content:center; padding:16px; z-index:50;
+  }
+  .modal{
+    background:var(--card); border-radius:16px; max-width:640px; width:100%;
+    max-height:85vh; overflow:auto; padding:22px; box-shadow:var(--shadow);
+  }
+  [hidden]{display:none !important}
+  footer{margin-top:32px; padding-top:14px; border-top:1px solid var(--border); font-size:.85rem; color:var(--muted)}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .grow{flex:1}
+  kbd{
+    font-family:ui-monospace,Menlo,monospace; font-size:.78rem; background:var(--accent-soft);
+    color:var(--accent); border-radius:5px; padding:1px 6px; border:1px solid var(--border);
+  }
+  .verdict{font-size:1.3rem; font-weight:800; margin:8px 0}
+  .verdict.ready{color:var(--good)} .verdict.close{color:var(--badge)} .verdict.restudy{color:var(--bad)}
+
+  /* ---- day grid (home) ---- */
+  .weekhead{margin:18px 0 2px; font-size:.85rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+  .daygrid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  @media (max-width:620px){ .daygrid{grid-template-columns:1fr} }
+  .daycard{
+    text-align:left; padding:12px 14px; border-radius:12px; min-height:96px;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .daycard b{font-size:.98rem}
+  .daycard .sub{font-size:.84rem; color:var(--muted)}
+  .pills{display:flex; gap:6px; flex-wrap:wrap}
+  .pill{
+    display:inline-block; font-size:.72rem; font-weight:600; padding:2px 8px;
+    border-radius:999px; background:var(--accent-soft); color:var(--accent); white-space:nowrap;
+  }
+  .pill.off{background:var(--bg); color:var(--muted); border:1px dashed var(--border)}
+  .completebadge{
+    display:inline-block; font-size:.72rem; font-weight:700; padding:2px 8px;
+    border-radius:999px; background:var(--good-soft); color:var(--good);
+    border:1px solid var(--good); white-space:nowrap;
+  }
+
+  /* ---- welcome-back banner ---- */
+  .banner{
+    border:1px solid var(--accent); background:var(--accent-soft);
+    border-radius:12px; padding:12px 14px; margin:12px 0;
+    display:flex; gap:10px; align-items:center;
+  }
+  .banner .btxt{flex:1 1 auto; font-size:.95rem}
+  .banner .bdismiss{min-height:36px; padding:4px 10px; border-radius:999px}
+
+  /* ---- lesson callouts ---- */
+  .analogy{
+    border-left:4px solid var(--badge); background:var(--badge-soft);
+    padding:10px 14px; margin:12px 0 2px; border-radius:0 10px 10px 0;
+  }
+  .tryit{
+    border-left:4px solid var(--good); background:var(--good-soft);
+    padding:10px 14px; margin:12px 0 2px; border-radius:0 10px 10px 0;
+  }
+
+  /* ---- content problem note ---- */
+  .contentproblem{
+    border:1px solid var(--bad); background:var(--bad-soft); color:var(--text);
+    border-radius:12px; padding:12px 14px; margin:12px 0;
+  }
+
+  /* ---- fake terminal ---- */
+  .termwrap{display:grid; grid-template-columns:270px 1fr; gap:12px; align-items:start}
+  @media (max-width:620px){ .termwrap{grid-template-columns:1fr} }
+  .termcheck{min-width:0}
+  .term-ex{
+    border:1px solid var(--border); border-radius:10px; padding:10px 12px;
+    margin:8px 0; background:var(--card); font-size:.9rem;
+  }
+  .term-ex.done{border-color:var(--good); background:var(--good-soft)}
+  .term-ex .exgoal{display:block; margin-bottom:6px}
+  .term-ex .exmark{font-weight:700; color:var(--good)}
+  .term-ex .exhint{margin-top:6px; font-size:.85rem; color:var(--muted)}
+  .termbox{
+    background:#0c1117; color:#d7e0ea; border:1px solid #2b3550; border-radius:12px;
+    padding:10px 12px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.92rem;
+    min-height:300px; display:flex; flex-direction:column; cursor:text; min-width:0;
+  }
+  .term-out{white-space:pre-wrap; overflow-y:auto; flex:1 1 auto; max-height:380px; margin:0}
+  .term-out div{margin:0 0 1px}
+  .term-prompt{display:flex; align-items:center; gap:6px; margin-top:6px}
+  .term-ps1{color:#7ee29a; white-space:nowrap}
+  .term-in{
+    background:transparent; border:none; color:inherit; font:inherit;
+    outline:none; flex:1 1 auto; min-width:60px; min-height:32px; padding:4px 2px;
+  }
+  .term-in:focus-visible{outline:2px solid #7aa2ff; outline-offset:1px}
+
+  /* ============ animations ============ */
+  @keyframes fadeUp{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+  @keyframes fadeSlide{from{opacity:0; transform:translateY(-6px)} to{opacity:1; transform:none}}
+  @keyframes pop{0%{transform:scale(.92)} 60%{transform:scale(1.04)} 100%{transform:scale(1)}}
+  @keyframes shake{10%,90%{transform:translateX(-2px)} 20%,80%{transform:translateX(3px)} 30%,50%,70%{transform:translateX(-5px)} 40%,60%{transform:translateX(5px)}}
+  @keyframes glowGreen{0%{box-shadow:0 0 0 0 rgba(21,127,61,.45)} 100%{box-shadow:0 0 0 14px rgba(21,127,61,0)}}
+  @keyframes glowRed{0%{box-shadow:0 0 0 0 rgba(192,38,49,.45)} 100%{box-shadow:0 0 0 14px rgba(192,38,49,0)}}
+  @keyframes growBar{from{width:0}}
+  @keyframes backdropIn{from{opacity:0} to{opacity:1}}
+  @keyframes modalIn{from{opacity:0; transform:translateY(16px) scale(.97)} to{opacity:1; transform:none}}
+  @keyframes requeuePulse{0%,100%{background:transparent} 50%{background:var(--accent-soft)}}
+
+  body{transition:background-color .3s ease, color .3s ease}
+  .card{transition:background-color .3s ease, border-color .3s ease; animation:fadeUp .35s ease both}
+  #app > .card:nth-child(2){animation-delay:.06s}
+  #app > .card:nth-child(3){animation-delay:.12s}
+  #app > .card:nth-child(4){animation-delay:.18s}
+  #app > .card:nth-child(5){animation-delay:.24s}
+  #app > .card:nth-child(n+6){animation-delay:.3s}
+
+  button{transition:transform .12s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease}
+  button:hover:not(:disabled){transform:translateY(-1px); box-shadow:var(--shadow)}
+  button:active:not(:disabled){transform:scale(.96)}
+  button:disabled{opacity:.5; cursor:default}
+  .modebtn{transition:transform .15s ease, border-color .2s ease, box-shadow .2s ease}
+  .modebtn:hover{border-color:var(--accent); transform:translateY(-2px)}
+  .modebtn:hover b{color:var(--accent)}
+  .daycard{transition:transform .15s ease, border-color .2s ease, box-shadow .2s ease}
+  .daycard:hover{border-color:var(--accent); transform:translateY(-2px)}
+
+  .flashcard .def{animation:fadeSlide .3s ease both}
+  .requeue{animation:requeuePulse 1.2s ease, fadeSlide .3s ease both; border-radius:8px; padding:4px 8px; font-weight:600}
+
+  .choice{transition:transform .12s ease, background-color .2s ease, border-color .2s ease}
+  .choice:hover:not(:disabled){border-color:var(--accent); transform:translateX(4px)}
+  .choice.selected{border-color:var(--accent); background:var(--accent-soft); box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .choice.correct{animation:glowGreen .7s ease, pop .3s ease}
+  .choice.incorrect{animation:glowRed .7s ease, shake .45s ease}
+
+  .feedback{animation:fadeSlide .3s ease both}
+  .progressbar>div{transition:width .45s ease}
+  .progressbar>div{animation:growBar .8s ease}
+  .verdict{animation:pop .45s ease}
+  .weakitem{animation:fadeSlide .3s ease both}
+  .weakitem:nth-child(2){animation-delay:.04s} .weakitem:nth-child(3){animation-delay:.08s}
+  .weakitem:nth-child(4){animation-delay:.12s} .weakitem:nth-child(5){animation-delay:.16s}
+  .weakitem:nth-child(n+6){animation-delay:.2s}
+
+  .modal-backdrop{animation:backdropIn .2s ease}
+  .modal{animation:modalIn .28s ease}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important; transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 id="pagetitle">CS Crash Course</h1>
+    <button id="homebtn" class="small" hidden>&#8592; Home</button>
+    <button id="kbdbtn" class="small" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">&#9000; Keys</button>
+    <button id="themebtn" class="small" aria-label="Toggle dark mode">&#9790; Dark</button>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <footer>
+    <div class="row">
+      <button id="aboutbtn" class="small">About &amp; provenance</button>
+      <span class="grow muted">Single file &middot; works offline &middot; no network requests</span>
+    </div>
+  </footer>
+</div>
+
+<div id="modalroot"></div>
+
+<!-- @INJECT content-week1 -->
+<!-- @INJECT content-week2 -->
+<!-- @INJECT terminal -->
+<!-- @INJECT engine -->
+</body>
+</html>
