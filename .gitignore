@@ -1,0 +1,6 @@
+.DS_Store
+test/test.html
+test/test-persist*.html
+test/probe-*.html
+probe-*.html
+shots/*.png.tmp

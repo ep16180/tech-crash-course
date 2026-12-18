@@ -533,6 +533,18 @@
           }
         },
         {
+          h: "The model is a file: local AI",
+          body: [
+            "Everything so far assumes the AI lives on someone else's server (Day 5): you type, their GPUs do the calculating, an answer comes back. But a trained model is just an enormous file of baked-in patterns — nothing sacred about where it calculates. Run that same file on your own machine, and you get local AI: the chatbot in your pocket, on your hardware.",
+            "What it takes: the model's work is the Day 1 GPU pattern — thousands of simple calculations in parallel — so a GPU with enough memory (VRAM, the GPU's own prep counter) is the fast path; a modern CPU can run smaller models, just slower. Models come in many sizes, and 'quantized' versions trade a little precision for a lot less memory — which is how a laptop can hold one at all.",
+            "Why people run local: privacy — your words never leave the machine, which gives Day 12's never-paste rule a hardware answer — plus it works offline, costs nothing per message, and you choose the model. The trade is honest: your hardware sets the ceiling. Big models want big GPUs."
+          ],
+          analogy: {
+            title: "Cooking at home vs ordering in",
+            text: "Cloud AI is ordering from the restaurant: their kitchen, their pace, their pantry. Local AI is the same recipe file cooked in your own kitchen: nobody else sees what you cook, it works when the roads are closed (offline), but your kitchen — your hardware — sets the ceiling."
+          }
+        },
+        {
           h: "What this explains — and what it doesn't",
           body: [
             "Predicting rather than looking up explains a lot. It means an answer can be fluent and wrong at the same time — tomorrow is the deep dive. It means an LLM is not a calculator by default; arithmetic can come out wrong for the same reason. And its knowledge has a cutoff: training ends at a date, so recent events may be missing — or guessed at.",
@@ -553,7 +565,8 @@
         { t: "large language model (LLM)", d: "A model trained on enormous text to predict what comes next — the chatbot engine. Inside ML." },
         { t: "training (data)", d: "Months-long study on huge text piles; the learning is baked into the model." },
         { t: "token", d: "A word-chunk, like a LEGO piece; LLMs predict one at a time." },
-        { t: "prompt (AI sense)", d: "Your instruction to an AI — context plus task. Not the Day 8 'command prompt' symbol: two different words, same sound." }
+        { t: "prompt (AI sense)", d: "Your instruction to an AI — context plus task. Not the Day 8 'command prompt' symbol: two different words, same sound." },
+        { t: "local AI (local model)", d: "An AI model running on your own device instead of a company's server — private and offline, bounded by your hardware." }
       ],
       quiz: [
         {
@@ -625,8 +638,20 @@
             "Only the internet's cables."
           ],
           answer: 0,
-          ex: "Day 5's pattern again: the client asks, the server answers. Chatbots are servers too — the model runs on someone else's computers, and your device is just the client. That is also why privacy matters: what you type travels to their machines.",
+          ex: "Day 5's pattern again: by default the client asks and the server answers — most chatbots run on someone else's computers (Day 11's local AI is the exception you choose yourself). That is also why privacy matters: by default, what you type travels to their machines.",
           sourceDay: 5
+        },
+        {
+          q: "A friend is trying to run an AI model on their own laptop for privacy. Which fact from the course explains why a GPU helps?",
+          choices: [
+            "The model's work is thousands of simple calculations in parallel — exactly what a GPU's army of cooks is built for.",
+            "GPUs are permanent storage, so models survive power-offs there.",
+            "The GPU replaces the operating system's manager duties during AI chats.",
+            "GPUs encrypt the model file so it cannot be copied."
+          ],
+          answer: 0,
+          ex: "Day 1: the GPU is an army of line cooks doing simple calculations in parallel, and a neural network is exactly that pattern. It also explains local AI's ceiling: the model's memory needs — VRAM, the GPU's own prep counter — cap how big a model your machine can run.",
+          sourceDay: 11
         }
       ]
     },

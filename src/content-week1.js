@@ -70,6 +70,18 @@
             title: "Waiters and order screens",
             text: "I/O shuttles information in and out, never changing it: order screens carry requests into the kitchen, waiters carry dishes out. Keyboard and mic are order screens; screen and speakers are waiters."
           }
+        },
+        {
+          h: "The other worker: the GPU",
+          body: [
+            "Most computers hide a second processor inside: the GPU — the graphics processing unit. It was built to draw the moving pictures in games and video, and drawing a picture is thousands of tiny calculations at the same time. So a GPU is designed to do exactly that: thousands of simple calculations, in parallel, all at once.",
+            "Here is why you are hearing about it on Day 1: that parallel style of work is precisely what AI models run on. The brain of a modern AI is a huge network of simple calculations repeated millions of times — a job the head-chef CPU is actually bad at and the GPU army is perfect for. Every AI feature you meet this week — and the local-AI ideas in week two — ride on that hardware.",
+            "You will meet the GPU again on Day 11, when we explain why AI lives on servers with GPUs, and why some people now run AI on their own laptop instead."
+          ],
+          analogy: {
+            title: "One chef vs. an army of line cooks",
+            text: "The CPU is the head chef: one brilliant worker following complex steps one at a time. The GPU is an army of thousands of line cooks each doing one simple task — thousands of prep cooks chopping at the same instant. Simple repeated work? The army wins. That is why AI runs on GPUs."
+          }
         }
       ],
       tryit: "Try it: Open the app that shows what your computer is doing right now. On a Mac, open Activity Monitor (Finder, then Applications, then Utilities). On Windows, press Ctrl+Shift+Esc to open Task Manager. Find the three apps using the most memory — memory means RAM, the fast temporary work space from today's lesson. Close one you don't need and watch the numbers change. Then check how full your storage — the permanent pantry where files live — is: on a Mac, Apple menu, then About This Mac, then Storage.",
@@ -79,7 +91,8 @@
         { t: "CPU", d: "The chip that executes instructions — the head chef at the stove." },
         { t: "RAM (memory)", d: "Fast, temporary work space for open apps and files; wiped clean at power-off." },
         { t: "storage", d: "The permanent part that holds your files and apps (hard drive or SSD) — the walk-in pantry." },
-        { t: "input/output (I/O)", d: "Anything that gets information in or out: keyboard, mic, screen, speakers, printer." }
+        { t: "input/output (I/O)", d: "Anything that gets information in or out: keyboard, mic, screen, speakers, printer." },
+        { t: "GPU (graphics processing unit)", d: "A second processor built for thousands of simple calculations in parallel — originally for graphics, now the engine behind most AI." }
       ],
       quiz: [
         {
